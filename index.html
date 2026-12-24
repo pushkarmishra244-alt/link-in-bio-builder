@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Link-in-Bio Builder — Ezsites</title>
+<meta name="description" content="Build a one-link page for your local business. WhatsApp, call, Maps, Instagram and menu links with a live phone preview.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fff7d6;color:#111}
+header{border-bottom:3px solid #111;padding:18px 5vw;display:flex;justify-content:space-between;gap:16px;align-items:center;background:#ffd21f}
+.logo{font-family:Archivo;font-weight:900;font-size:clamp(24px,4vw,44px);letter-spacing:-.04em;line-height:.95}.logo span{display:block;font-size:12px;letter-spacing:.22em;text-transform:uppercase}
+.badge{border:2px solid #111;border-radius:999px;padding:8px 14px;font-weight:800;background:#fff;white-space:nowrap}
+main{max-width:1240px;margin:auto;padding:28px 20px 50px;display:grid;grid-template-columns:1.15fr .85fr;gap:28px}
+h1{font-family:Archivo;font-size:clamp(34px,5vw,64px);line-height:.95;letter-spacing:-.045em;margin:8px 0}h1 em{background:#111;color:#ffd21f;padding:0 8px;font-style:normal}
+.sub{font-size:17px;line-height:1.55;max-width:620px}.card{background:#fff;border:2px solid #111;border-radius:20px;padding:20px;box-shadow:6px 6px 0 #111;margin:18px 0}
+.card h2{font-family:Archivo;margin:0 0 14px;font-size:22px}label{font-weight:800;font-size:13px;display:block;margin:12px 0 6px}
+input,textarea,select{width:100%;padding:12px;border:2px solid #111;border-radius:12px;font:inherit;background:#fff}textarea{min-height:74px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+input[type=color]{height:48px;padding:4px}.themes{display:flex;gap:10px;flex-wrap:wrap}.theme{width:52px;height:52px;border-radius:50%;border:3px solid #111;cursor:pointer}
+.linkrow{border:2px solid #111;border-radius:16px;padding:14px;margin:12px 0;background:#fffdf0}.linkrow .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.iconbtn{border:2px solid #111;background:#fff;border-radius:10px;padding:7px 10px;font-weight:900;cursor:pointer}.iconbtn:hover{background:#ffd21f}
+.btn{border:2px solid #111;background:#111;color:#fff;border-radius:999px;padding:13px 20px;font-weight:900;cursor:pointer;font:inherit}.btn.alt{background:#ffd21f;color:#111}.btn.ghost{background:#fff;color:#111}.btn:active{transform:translateY(2px)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.hint{font-size:13px;color:#555;line-height:1.5}.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#111;color:#fff;padding:13px 20px;border-radius:999px;font-weight:800;transition:.25s;z-index:9}.toast.show{transform:translate(-50%,0)}
+.previewWrap{position:sticky;top:20px;align-self:start}.phone{width:min(360px,100%);margin:auto;background:#111;border-radius:44px;padding:12px;box-shadow:10px 10px 0 rgba(0,0,0,.18)}
+.screen{border-radius:34px;overflow:hidden;min-height:620px;padding:34px 22px;text-align:center;transition:.2s}.avatar{width:88px;height:88px;border-radius:50%;margin:8px auto 14px;display:grid;place-items:center;font-family:Archivo;font-weight:900;font-size:34px;border:3px solid currentColor}
+.screen h3{font-family:Archivo;font-size:28px;margin:6px 0;line-height:1.05}.screen p{line-height:1.5;opacity:.88}.plink{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;padding:15px 16px;border-radius:16px;margin:12px 0;border:2px solid currentColor;text-align:left;word-break:break-word}
+.plink .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;font-size:17px}.foot{text-align:center;padding:24px;font-weight:700}.foot a{color:#111}
+@media(max-width:900px){main{grid-template-columns:1fr}.previewWrap{position:static;order:-1}.grid2,.grid3{grid-template-columns:1fr}.badge{display:none}}
+</style></head><body>
+<header><div class="logo"><span>Ezsites · Free tool</span>LINK-IN-BIO BUILDER</div><div class="badge">Ek link, saara business ↗</div></header>
+<main>
+<section>
+<h1>One link for your <em>whole business.</em></h1>
+<p class="sub">WhatsApp, call, Google Maps, Instagram, menu, website — sab ek page par. Edit on the left, watch the phone update live, then download a ready-to-host HTML file. No sign-up, your data stays in your browser.</p>
+
+<div class="card"><h2>1 · Business details</h2>
+<label>Business name</label><input id="name" maxlength="60">
+<label>Tagline / category</label><input id="tagline" maxlength="80">
+<label>Bio</label><textarea id="bio" maxlength="220"></textarea>
+<div class="grid2"><div><label>Location line</label><input id="location" maxlength="60"></div><div><label>Avatar letters (1–2)</label><input id="initials" maxlength="2"></div></div>
+</div>
+
+<div class="card"><h2>2 · Theme colours</h2>
+<div class="themes" id="themes"></div>
+<div class="grid3">
+<div><label>Background</label><input type="color" id="bg"></div>
+<div><label>Accent / buttons</label><input type="color" id="accent"></div>
+<div><label>Text</label><input type="color" id="text"></div>
+</div><p class="hint">Pick a preset or your own brand colours. Button text colour adjusts automatically for contrast.</p></div>
+
+<div class="card"><h2>3 · Your links</h2><div id="links"></div>
+<div class="actions"><button class="btn alt" id="addLink">+ Add link</button></div>
+<p class="hint">Types build the right URL for you: WhatsApp number → wa.me link with a pre-filled message, phone → tap-to-call, Maps → search link. Use ↑ ↓ to reorder.</p></div>
+
+<div class="card"><h2>4 · Export</h2>
+<p class="hint">Download a single standalone <b>index.html</b> you can host anywhere (Vercel, Netlify, GitHub Pages), or copy the code. Your draft auto-saves in this browser.</p>
+<div class="actions">
+<button class="btn" id="download">⬇ Download HTML file</button>
+<button class="btn alt" id="copyHtml">Copy HTML code</button>
+<button class="btn ghost" id="reset">Reset to sample</button>
+</div></div>
+</section>
+
+<aside class="previewWrap"><div class="phone"><div class="screen" id="screen"></div></div>
+<p class="hint" style="text-align:center;margin-top:14px">Live preview — links are clickable here too.</p></aside>
+</main>
+<footer class="foot">Built by <a href="https://pushkar-portfolio-six.vercel.app" target="_blank" rel="noopener">Pushkar Mishra · Ezsites</a> — want this page designed + hosted for your business? Tap the link.</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const TYPES={whatsapp:{label:"WhatsApp",icon:"✆",ph:"10-digit number e.g. 9876543210"},call:{label:"Call",icon:"☎",ph:"Phone number"},maps:{label:"Google Maps",icon:"◎",ph:"Place / address to search"},instagram:{label:"Instagram",icon:"◉",ph:"username (without @)"},menu:{label:"Menu / Price list",icon:"☰",ph:"https://… link to menu"},website:{label:"Website",icon:"↗",ph:"https://yourwebsite.com"},custom:{label:"Custom link",icon:"→",ph:"https://…"}};
+const PRESETS=[["#fff7d6","#ffd21f","#111111"],["#111111","#ffd21f","#ffffff"],["#ffffff","#ff5a3c","#1a1a1a"],["#0f2e25","#7ee2a8","#f2fff7"],["#1d1b4b","#ff8fab","#ffffff"],["#fdf2e9","#7c4a21","#2b1a0e"],["#e8f4ff","#1565d8","#0b2440"],["#2b0a2e","#e879f9","#fdf4ff"]];
+const SAMPLE={name:"Sharma Sweets & Bakery",tagline:"Fresh mithai · Patna",bio:"Since 1998 — fresh jalebi, kaju katli aur birthday cakes. Order on WhatsApp, pickup in 30 minutes!",location:"📍 Boring Road, Patna · 8 AM – 10 PM",initials:"SS",bg:"#fff7d6",accent:"#ffd21f",text:"#111111",
+links:[{type:"whatsapp",title:"Order on WhatsApp",value:"9876543210",msg:"Hi! I want to place an order."},{type:"call",title:"Call the shop",value:"9876543210",msg:""},{type:"maps",title:"Get directions",value:"Sharma Sweets Boring Road Patna",msg:""},{type:"instagram",title:"See today's sweets",value:"sharmasweets.patna",msg:""},{type:"menu",title:"View price list",value:"https://example.com/menu",msg:""}]};
+let state;
+try{state=JSON.parse(localStorage.getItem("ez-linkbio"))||structuredClone(SAMPLE)}catch(e){state=structuredClone(SAMPLE)}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function hrefFor(l){const v=(l.value||"").trim();if(!v)return"#";
+ if(l.type==="whatsapp"){let d=v.replace(/\D/g,"");if(d.length===10)d="91"+d;return"https://wa.me/"+d+(l.msg?"?text="+encodeURIComponent(l.msg):"")}
+ if(l.type==="call")return"tel:+91"+v.replace(/\D/g,"").slice(-10);
+ if(l.type==="maps")return"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(v);
+ if(l.type==="instagram")return"https://instagram.com/"+v.replace(/^@/,"");
+ return/^https?:\/\//i.test(v)?v:"https://"+v}
+function contrast(hex){const n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;return(0.299*r+0.587*g+0.114*b)>150?"#111111":"#ffffff"}
+function save(){localStorage.setItem("ez-linkbio",JSON.stringify(state))}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+function renderPreview(){
+ const onAccent=contrast(state.accent);
+ $("screen").style.background=state.bg;$("screen").style.color=state.text;
+ $("screen").innerHTML='<div class="avatar" style="background:'+state.accent+';color:'+onAccent+'">'+esc(state.initials||state.name.slice(0,2).toUpperCase())+'</div>'
+ +'<h3>'+esc(state.name)+'</h3><div style="font-weight:800;opacity:.75">'+esc(state.tagline)+'</div><p>'+esc(state.bio)+'</p>'
+ +(state.location?'<p style="font-weight:700;font-size:14px">'+esc(state.location)+'</p>':"")
+ +state.links.filter(l=>l.title.trim()).map(l=>'<a class="plink" target="_blank" rel="noopener" href="'+esc(hrefFor(l))+'" style="background:'+state.accent+';color:'+onAccent+'"><span class="ic" style="background:'+onAccent+';color:'+state.accent+'">'+TYPES[l.type].icon+'</span>'+esc(l.title)+'</a>').join("")
+ +'<p style="font-size:12px;opacity:.6;margin-top:22px">Made with Ezsites Link-in-Bio Builder</p>';
+}
+function renderLinks(){
+ $("links").innerHTML=state.links.map((l,i)=>
+ '<div class="linkrow"><div class="top"><b>Link '+(i+1)+' · '+TYPES[l.type].label+'</b><span>'
+ +'<button class="iconbtn" data-act="up" data-i="'+i+'" title="Move up">↑</button> <button class="iconbtn" data-act="down" data-i="'+i+'" title="Move down">↓</button> <button class="iconbtn" data-act="del" data-i="'+i+'" title="Delete">✕</button></span></div>'
+ +'<div class="grid2"><div><label>Type</label><select data-f="type" data-i="'+i+'">'+Object.entries(TYPES).map(([k,v])=>'<option value="'+k+'"'+(k===l.type?" selected":"")+'>'+v.label+'</option>').join("")+'</select></div>'
+ +'<div><label>Button text</label><input data-f="title" data-i="'+i+'" value="'+esc(l.title)+'" maxlength="50"></div></div>'
+ +'<label>'+(l.type==="whatsapp"?"WhatsApp number":l.type==="maps"?"Place to search":l.type==="instagram"?"Username":"Value / URL")+'</label>'
+ +'<input data-f="value" data-i="'+i+'" value="'+esc(l.value)+'" placeholder="'+TYPES[l.type].ph+'">'
+ +(l.type==="whatsapp"?'<label>Pre-filled message</label><input data-f="msg" data-i="'+i+'" value="'+esc(l.msg||"")+'" maxlength="140">':"")
+ +'<p class="hint" style="margin:8px 0 0">Opens: '+esc(hrefFor(l))+'</p></div>').join("")||'<p class="hint">No links yet — add your first one.</p>';
+ document.querySelectorAll("#links [data-f]").forEach(el=>el.addEventListener("input",e=>{const i=+e.target.dataset.i;state.links[i][e.target.dataset.f]=e.target.value;save();renderPreview();if(e.target.dataset.f==="type")renderLinks();else{const p=e.target.closest(".linkrow").querySelector(".hint");if(p)p.textContent="Opens: "+hrefFor(state.links[i])}}));
+ document.querySelectorAll("#links [data-act]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,a=b.dataset.act;
+  if(a==="del")state.links.splice(i,1);
+  if(a==="up"&&i>0)[state.links[i-1],state.links[i]]=[state.links[i],state.links[i-1]];
+  if(a==="down"&&i<state.links.length-1)[state.links[i+1],state.links[i]]=[state.links[i],state.links[i+1]];
+  save();renderLinks();renderPreview()});
+}
+function syncInputs(){["name","tagline","bio","location","initials","bg","accent","text"].forEach(k=>$(k).value=state[k])}
+["name","tagline","bio","location","initials","bg","accent","text"].forEach(k=>$(k).addEventListener("input",e=>{state[k]=e.target.value;save();renderPreview()}));
+$("themes").innerHTML=PRESETS.map((p,i)=>'<button class="theme" data-i="'+i+'" title="Theme '+(i+1)+'" style="background:linear-gradient(135deg,'+p[0]+' 50%,'+p[1]+' 50%)"></button>').join("");
+document.querySelectorAll(".theme").forEach(b=>b.onclick=()=>{const p=PRESETS[+b.dataset.i];state.bg=p[0];state.accent=p[1];state.text=p[2];syncInputs();save();renderPreview()});
+$("addLink").onclick=()=>{if(state.links.length>=12)return toast("Max 12 links — keep it simple!");state.links.push({type:"website",title:"New link",value:"",msg:""});save();renderLinks();renderPreview()};
+function exportHTML(){
+ const onAccent=contrast(state.accent);
+ const links=state.links.filter(l=>l.title.trim()&&l.value.trim()).map(l=>'    <a class="link" href="'+esc(hrefFor(l))+'" target="_blank" rel="noopener"><span class="ic">'+TYPES[l.type].icon+'</span>'+esc(l.title)+'</a>').join("\n");
+ return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<title>'+esc(state.name)+' — Links</title>\n<meta name="description" content="'+esc(state.bio)+'">\n<style>body{margin:0;font-family:system-ui,sans-serif;background:'+state.bg+';color:'+state.text+';display:flex;justify-content:center}main{width:min(440px,92vw);padding:44px 0 30px;text-align:center}.avatar{width:88px;height:88px;border-radius:50%;margin:auto;display:grid;place-items:center;font-size:32px;font-weight:900;background:'+state.accent+';color:'+onAccent+';border:3px solid '+state.text+'}h1{margin:16px 0 4px;font-size:30px}.tag{font-weight:700;opacity:.75}.bio{line-height:1.55}.link{display:flex;gap:12px;align-items:center;background:'+state.accent+';color:'+onAccent+';text-decoration:none;font-weight:800;padding:16px;border-radius:16px;margin:12px 0;border:2px solid '+state.text+'}.ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:'+onAccent+';color:'+state.accent+'}.loc{font-weight:700;font-size:14px}footer{font-size:12px;opacity:.6;margin-top:26px}footer a{color:inherit}</style></head>\n<body><main>\n<div class="avatar">'+esc(state.initials||state.name.slice(0,2).toUpperCase())+'</div>\n<h1>'+esc(state.name)+'</h1><div class="tag">'+esc(state.tagline)+'</div>\n<p class="bio">'+esc(state.bio)+'</p>\n'+(state.location?'<p class="loc">'+esc(state.location)+'</p>\n':"")+links+'\n<footer>Built by <a href="https://pushkar-portfolio-six.vercel.app">Pushkar Mishra · Ezsites</a></footer>\n</main></body></html>';
+}
+$("download").onclick=()=>{const blob=new Blob([exportHTML()],{type:"text/html"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=(state.name||"my-links").toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-links.html";a.click();URL.revokeObjectURL(a.href);toast("Downloaded! Host it anywhere 🎉")};
+$("copyHtml").onclick=async()=>{try{await navigator.clipboard.writeText(exportHTML());toast("HTML copied to clipboard")}catch(e){toast("Copy blocked by browser — use Download")}};
+$("reset").onclick=()=>{state=structuredClone(SAMPLE);syncInputs();save();renderLinks();renderPreview();toast("Sample restored")};
+syncInputs();renderLinks();renderPreview();
+</script></body></html>
